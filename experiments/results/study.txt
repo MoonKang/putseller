@@ -1,0 +1,63 @@
+== premium (16 seeds)
+group                                      days  avg fwd  ended below strike
+all days                                  65792     0.5%               16.2%
+52w position under 25%                    19379     0.1%               16.9%
+52w position 25-75%                       23806     0.4%               16.6%
+52w position over 75%                     22607     1.0%               15.3%
+low (under 50%), 3+ sessions off low      24235    -0.0%               17.6%
+low (under 50%), at or near new low        6997     0.4%               14.9%
+context: market_selloff                    3819    -0.4%               17.8%
+context: steady                           48717     0.7%               16.3%
+context: relative_strength                 5073     0.1%               17.1%
+context: company_specific                  8183     0.6%               14.7%
+day score 60+                             17099    -0.0%               18.2%
+day score under 40                        20540     1.0%               15.1%
+Days overlap heavily, so the effective sample is far smaller than the count.
+
+== reversion (16 seeds)
+group                                      days  avg fwd  ended below strike
+all days                                  65792    -0.1%               14.6%
+52w position under 25%                    21956     0.5%               13.1%
+52w position 25-75%                       29383     0.0%               14.5%
+52w position over 75%                     14453    -1.1%               16.9%
+low (under 50%), 3+ sessions off low      29544     0.0%               14.4%
+low (under 50%), at or near new low        7202     1.1%               12.9%
+context: market_selloff                    5800    -0.3%               14.8%
+context: steady                           48351    -0.2%               14.8%
+context: relative_strength                 5738    -1.3%               18.1%
+context: company_specific                  5903     2.4%                8.7%
+day score 60+                             21331     0.1%               14.1%
+day score under 40                        13372    -0.7%               15.8%
+Days overlap heavily, so the effective sample is far smaller than the count.
+
+== knives (16 seeds)
+group                                      days  avg fwd  ended below strike
+all days                                  65792    -2.3%               27.4%
+52w position under 25%                    38470    -2.8%               29.3%
+52w position 25-75%                       18210    -1.8%               24.6%
+52w position over 75%                      9112    -1.5%               24.9%
+low (under 50%), 3+ sessions off low      35724    -1.6%               24.4%
+low (under 50%), at or near new low       13580    -5.0%               37.9%
+context: market_selloff                    3693    -1.8%               21.8%
+context: steady                           42021    -1.3%               24.2%
+context: relative_strength                 4499    -1.9%               25.7%
+context: company_specific                 15579    -5.2%               37.9%
+day score 60+                             28152    -1.6%               25.2%
+day score under 40                         9194    -2.3%               27.6%
+Days overlap heavily, so the effective sample is far smaller than the count.
+
+== fair (16 seeds)
+group                                      days  avg fwd  ended below strike
+all days                                  65792     0.7%               15.4%
+52w position under 25%                    18468     0.5%               16.6%
+52w position 25-75%                       25646     0.7%               14.8%
+52w position over 75%                     21678     0.7%               15.0%
+low (under 50%), 3+ sessions off low      23359     0.7%               15.2%
+low (under 50%), at or near new low        7050     0.3%               17.6%
+context: market_selloff                    3068    -0.2%               16.3%
+context: steady                           50692     0.8%               15.1%
+context: relative_strength                 4839     0.5%               15.4%
+context: company_specific                  7193     0.4%               16.8%
+day score 60+                             16461     0.7%               15.9%
+day score under 40                        19781     0.8%               15.0%
+Days overlap heavily, so the effective sample is far smaller than the count.

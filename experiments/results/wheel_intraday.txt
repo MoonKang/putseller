@@ -1,0 +1,11 @@
+Intraday: P&L to the close, % of stock price per session (no trade = 0)
+drop type           policy                  stops          bleeds        cascades        recovers
+only this stock     allow            +0.75 (100%)    -0.31 (100%)     -2.76 (99%)     +1.62 (98%)
+only this stock     wait_longer      +0.75 (100%)    -0.31 (100%)     -2.76 (99%)     +1.62 (98%)
+only this stock     skip             +0.75 (100%)    -0.31 (100%)     -2.76 (99%)     +1.62 (98%)
+market falls too    allow            +0.75 (100%)    -0.31 (100%)     -2.76 (99%)     +1.62 (98%)
+market falls too    wait_longer       +0.48 (99%)     -0.26 (65%)     -0.72 (48%)     +0.90 (97%)
+market falls too    skip               +0.00 (0%)      +0.00 (0%)      -0.01 (0%)     +0.12 (14%)
+(in brackets: share of sessions that traded)
+only this stock: selling breaks even if 20% of such drops have a second leg (the other three types equally likely)
+market falls too: selling breaks even if 20% of such drops have a second leg (the other three types equally likely)

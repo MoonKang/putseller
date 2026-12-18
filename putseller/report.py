@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import sqlite3
 
+from . import daily, wheel
 from .paper import RunResult
 
 
@@ -25,10 +26,26 @@ def format_run(r: RunResult) -> str:
             f"delta {delta}  {o['annualized_return_pct']:.1f}%/yr  - {why}")
     for e in r.exits:
         out.append(f"  EXIT  [{e['kind']}] {e['position']}  {e['reason']}  P&L {_money(e['pnl'])}")
+    for c in r.calls_opened:
+        if c["kind"] == "pass":
+            out.append(f"  SELL CALL  {c['position']}  credit {c['credit']:.2f}  "
+                       f"(cost basis {c['basis']:.2f})")
+    for c in r.call_exits:
+        if c["kind"] == "pass":
+            out.append(f"  CALL {c['reason']}  {c['position']}  call P&L {_money(c['pnl'])}")
+    for w in r.waiting:
+        out.append(f"  holding {w}")
+    if r.account:
+        out.append(f"  paper account {r.account['equity']:,.0f}  free cash "
+                   f"{r.account['available']:,.0f}  shares {r.account['shares']:,.0f}  put "
+                   f"collateral {r.account['collateral']:,.0f}")
     if r.unmarked:
         out.append("  no quote today for: " + ", ".join(r.unmarked))
-    if not r.opened and not r.exits:
+    if not (r.opened or r.exits or r.calls_opened or r.call_exits):
         out.append("  nothing opened or closed")
+    if any(m.score is not None for m in r.day):
+        out.append("\nDay timing")
+        out.append(daily.table(r.day))
     return "\n".join(out)
 
 
@@ -84,4 +101,27 @@ def format_report(conn: sqlite3.Connection) -> str:
             out.append(
                 f"  {p['ticker']} {p['expiry']} {p['strike']:g}P  opened {p['entry_date']}"
                 f"  credit {p['entry_credit']:.2f}  unrealized {_money(pnl)}  [{tag}]")
+    shares = wheel.held_lots(conn, kind="pass")
+    if shares:
+        out.append("\nAssigned paper shares still held (100 per lot)")
+        for a in shares:
+            pnl = (a["last_price"] - a["cost_basis"]) * 100
+            c = wheel.open_call(conn, a["position_id"])
+            call = "no call open" if c is None else f"call {c['strike']:g}C {c['expiry']}"
+            out.append(f"  {a['ticker']}  assigned {a['assigned_date']}  basis {a['cost_basis']:.2f}"
+                       f"  last {a['last_price']:.2f} ({a['last_date']})  unrealized {_money(pnl)}"
+                       f"  {call}")
+    n, premium = conn.execute(
+        "SELECT COUNT(*), COALESCE(SUM(c.entry_credit), 0) * 100 FROM calls c"
+        " JOIN positions p ON p.id = c.lot_id WHERE p.kind = 'pass'").fetchone()
+    if n:
+        sold, gain = conn.execute(
+            "SELECT COUNT(*), COALESCE(SUM(e.price - a.cost_basis), 0) * 100 FROM lot_exits e"
+            " JOIN assignments a ON a.position_id = e.position_id"
+            " JOIN positions p ON p.id = e.position_id WHERE p.kind = 'pass'").fetchone()
+        out.append(f"\nCovered calls: {n} sold for {premium:,.0f}; {sold} lots called away,"
+                   f" share P&L on them {_money(gain)}")
+    last = conn.execute("SELECT value, day FROM equity ORDER BY scan_id DESC LIMIT 1").fetchone()
+    if last:
+        out.append(f"\nTracked paper account: {last['value']:,.0f} on {last['day']}")
     return "\n".join(out)

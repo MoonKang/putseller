@@ -1,0 +1,366 @@
+{
+ "data": {
+  "result": {
+   "total_items": 17,
+   "results": [
+    {
+     "ticker": "STDY",
+     "columns": {
+      "Last": "81.65",
+      "Market cap": "276555435483.871",
+      "Beta": "0.55",
+      "Return on equity": "0.32",
+      "Net profit margin": "0.19",
+      "LT debt/cap": "0.38",
+      "FCF/share": "3.819",
+      "Opt OI": "600000",
+      "Implied volatility": "0.18",
+      "IV rank": "0.4",
+      "Historical volatility": "0.16",
+      "Forward P/E": "22",
+      "Rev growth": "0.05",
+      "Name": "STDY Mock Corp",
+      "Sector": "Consumer Defensive",
+      "Symbol": "STDY"
+     }
+    },
+    {
+     "ticker": "DIPR",
+     "columns": {
+      "Last": "374.87",
+      "Market cap": "1199595200000.0",
+      "Beta": "1.15",
+      "Return on equity": "0.41",
+      "Net profit margin": "0.27",
+      "LT debt/cap": "0.25",
+      "FCF/share": "16.994",
+      "Opt OI": "1500000",
+      "Implied volatility": "0.31",
+      "IV rank": "0.55",
+      "Historical volatility": "0.29",
+      "Forward P/E": "24",
+      "Rev growth": "0.14",
+      "Name": "DIPR Mock Corp",
+      "Sector": "Technology",
+      "Symbol": "DIPR"
+     }
+    },
+    {
+     "ticker": "KNIF",
+     "columns": {
+      "Last": "90.2",
+      "Market cap": "75957726315.78946",
+      "Beta": "1.0",
+      "Return on equity": "0.18",
+      "Net profit margin": "0.11",
+      "LT debt/cap": "0.44",
+      "FCF/share": "2.943",
+      "Opt OI": "400000",
+      "Implied volatility": "0.33",
+      "IV rank": "0.6",
+      "Historical volatility": "0.31",
+      "Forward P/E": "15",
+      "Rev growth": "0.02",
+      "Name": "KNIF Mock Corp",
+      "Sector": "Industrials",
+      "Symbol": "KNIF"
+     }
+    },
+    {
+     "ticker": "CYCL",
+     "columns": {
+      "Last": "170.89",
+      "Market cap": "201959136363.63635",
+      "Beta": "1.3",
+      "Return on equity": "0.19",
+      "Net profit margin": "0.14",
+      "LT debt/cap": "0.3",
+      "FCF/share": "12.273",
+      "Opt OI": "900000",
+      "Implied volatility": "0.39",
+      "IV rank": "0.52",
+      "Historical volatility": "0.37",
+      "Forward P/E": "11",
+      "Rev growth": "0.1",
+      "Name": "CYCL Mock Corp",
+      "Sector": "Energy",
+      "Symbol": "CYCL"
+     }
+    },
+    {
+     "ticker": "SHLD",
+     "columns": {
+      "Last": "280.44",
+      "Market cap": "498551111111.11115",
+      "Beta": "0.45",
+      "Return on equity": "0.28",
+      "Net profit margin": "0.22",
+      "LT debt/cap": "0.33",
+      "FCF/share": "11.217",
+      "Opt OI": "500000",
+      "Implied volatility": "0.2",
+      "IV rank": "0.45",
+      "Historical volatility": "0.17",
+      "Forward P/E": "19",
+      "Rev growth": "0.07",
+      "Name": "SHLD Mock Corp",
+      "Sector": "Healthcare",
+      "Symbol": "SHLD"
+     }
+    },
+    {
+     "ticker": "BNKA",
+     "columns": {
+      "Last": "150.14",
+      "Market cap": "362835433333.3333",
+      "Beta": "1.1",
+      "Return on equity": "0.16",
+      "Net profit margin": "0.29",
+      "LT debt/cap": "0.5",
+      "FCF/share": "-11.886",
+      "Opt OI": "800000",
+      "Implied volatility": "0.24",
+      "IV rank": "0.42",
+      "Historical volatility": "0.22",
+      "Forward P/E": "12",
+      "Rev growth": "0.06",
+      "Name": "BNKA Mock Corp",
+      "Sector": "Financial Services",
+      "Symbol": "BNKA"
+     }
+    },
+    {
+     "ticker": "CLUB",
+     "columns": {
+      "Last": "254.84",
+      "Market cap": "424736833333.3333",
+      "Beta": "0.8",
+      "Return on equity": "0.29",
+      "Net profit margin": "0.029",
+      "LT debt/cap": "0.18",
+      "FCF/share": "6.553",
+      "Opt OI": "450000",
+      "Implied volatility": "0.21",
+      "IV rank": "0.5",
+      "Historical volatility": "0.19",
+      "Forward P/E": "38",
+      "Rev growth": "0.09",
+      "Name": "CLUB Mock Corp",
+      "Sector": "Consumer Cyclical",
+      "Symbol": "CLUB"
+     }
+    },
+    {
+     "ticker": "THIN",
+     "columns": {
+      "Last": "55.24",
+      "Market cap": "69047750000.0",
+      "Beta": "0.5",
+      "Return on equity": "0.11",
+      "Net profit margin": "0.13",
+      "LT debt/cap": "0.57",
+      "FCF/share": "1.151",
+      "Opt OI": "40000",
+      "Implied volatility": "0.19",
+      "IV rank": "0.3",
+      "Historical volatility": "0.17",
+      "Forward P/E": "17",
+      "Rev growth": "0.01",
+      "Name": "THIN Mock Corp",
+      "Sector": "Utilities",
+      "Symbol": "THIN"
+     }
+    },
+    {
+     "ticker": "LOSS",
+     "columns": {
+      "Last": "35",
+      "Market cap": "70000000000.0",
+      "Beta": "1.2",
+      "Return on equity": "-0.08",
+      "Net profit margin": "-0.12",
+      "LT debt/cap": "0.4",
+      "FCF/share": "-1.2",
+      "Opt OI": "300000",
+      "Implied volatility": "0.55",
+      "IV rank": "0.7",
+      "Historical volatility": "0.5",
+      "Forward P/E": "-9",
+      "Rev growth": "0.3",
+      "Name": "LOSS Mock Corp",
+      "Sector": "Technology",
+      "Symbol": "LOSS"
+     }
+    },
+    {
+     "ticker": "DEBT",
+     "columns": {
+      "Last": "88",
+      "Market cap": "90000000000.0",
+      "Beta": "0.9",
+      "Return on equity": "0.35",
+      "Net profit margin": "0.12",
+      "LT debt/cap": "0.82",
+      "FCF/share": "4.0",
+      "Opt OI": "250000",
+      "Implied volatility": "0.27",
+      "IV rank": "0.4",
+      "Historical volatility": "0.25",
+      "Forward P/E": "14",
+      "Rev growth": "0.03",
+      "Name": "DEBT Mock Corp",
+      "Sector": "Industrials",
+      "Symbol": "DEBT"
+     }
+    },
+    {
+     "ticker": "HYPE",
+     "columns": {
+      "Last": "320",
+      "Market cap": "900000000000.0",
+      "Beta": "2.1",
+      "Return on equity": "0.55",
+      "Net profit margin": "0.4",
+      "LT debt/cap": "0.1",
+      "FCF/share": "5.0",
+      "Opt OI": "4000000",
+      "Implied volatility": "0.65",
+      "IV rank": "0.8",
+      "Historical volatility": "0.6",
+      "Forward P/E": "60",
+      "Rev growth": "0.9",
+      "Name": "HYPE Mock Corp",
+      "Sector": "Technology",
+      "Symbol": "HYPE"
+     }
+    },
+    {
+     "ticker": "BIGP",
+     "columns": {
+      "Last": "1450",
+      "Market cap": "700000000000.0",
+      "Beta": "0.9",
+      "Return on equity": "0.45",
+      "Net profit margin": "0.3",
+      "LT debt/cap": "0.2",
+      "FCF/share": "40.0",
+      "Opt OI": "300000",
+      "Implied volatility": "0.28",
+      "IV rank": "0.5",
+      "Historical volatility": "0.26",
+      "Forward P/E": "30",
+      "Rev growth": "0.12",
+      "Name": "BIGP Mock Corp",
+      "Sector": "Healthcare",
+      "Symbol": "BIGP"
+     }
+    },
+    {
+     "ticker": "SMAL",
+     "columns": {
+      "Last": "40",
+      "Market cap": "12000000000.0",
+      "Beta": "1.0",
+      "Return on equity": "0.2",
+      "Net profit margin": "0.15",
+      "LT debt/cap": "0.2",
+      "FCF/share": "2.0",
+      "Opt OI": "150000",
+      "Implied volatility": "0.35",
+      "IV rank": "0.4",
+      "Historical volatility": "0.33",
+      "Forward P/E": "16",
+      "Rev growth": "0.08",
+      "Name": "SMAL Mock Corp",
+      "Sector": "Industrials",
+      "Symbol": "SMAL"
+     }
+    },
+    {
+     "ticker": "GAPS",
+     "columns": {
+      "Last": "75",
+      "Market cap": "100000000000.0",
+      "Beta": "",
+      "Return on equity": "0.22",
+      "Net profit margin": "0.18",
+      "LT debt/cap": "0.3",
+      "FCF/share": "3.5",
+      "Opt OI": "200000",
+      "Implied volatility": "0.26",
+      "IV rank": "0.45",
+      "Historical volatility": "0.24",
+      "Forward P/E": "18",
+      "Rev growth": "0.07",
+      "Name": "GAPS Mock Corp",
+      "Sector": "Energy",
+      "Symbol": "GAPS"
+     }
+    },
+    {
+     "ticker": "RICH",
+     "columns": {
+      "Last": "140",
+      "Market cap": "200000000000.0",
+      "Beta": "1.1",
+      "Return on equity": "0.3",
+      "Net profit margin": "0.25",
+      "LT debt/cap": "0.2",
+      "FCF/share": "1.0",
+      "Opt OI": "700000",
+      "Implied volatility": "0.42",
+      "IV rank": "0.75",
+      "Historical volatility": "0.4",
+      "Forward P/E": "80",
+      "Rev growth": "0.35",
+      "Name": "RICH Mock Corp",
+      "Sector": "Technology",
+      "Symbol": "RICH"
+     }
+    },
+    {
+     "ticker": "TWNA",
+     "columns": {
+      "Last": "130",
+      "Market cap": "500000000000.0",
+      "Beta": "1.05",
+      "Return on equity": "0.33",
+      "Net profit margin": "0.28",
+      "LT debt/cap": "0.12",
+      "FCF/share": "5.5",
+      "Opt OI": "900000",
+      "Implied volatility": "0.28",
+      "IV rank": "0.5",
+      "Historical volatility": "0.26",
+      "Forward P/E": "20",
+      "Rev growth": "0.15",
+      "Name": "Twin Media Class A",
+      "Sector": "Communication Services",
+      "Symbol": "TWNA"
+     }
+    },
+    {
+     "ticker": "TWNC",
+     "columns": {
+      "Last": "129",
+      "Market cap": "500000000000.0",
+      "Beta": "1.05",
+      "Return on equity": "0.33",
+      "Net profit margin": "0.28",
+      "LT debt/cap": "0.12",
+      "FCF/share": "5.5",
+      "Opt OI": "700000",
+      "Implied volatility": "0.29",
+      "IV rank": "0.5",
+      "Historical volatility": "0.26",
+      "Forward P/E": "20",
+      "Rev growth": "0.15",
+      "Name": "Twin Media Class C",
+      "Sector": "Communication Services",
+      "Symbol": "TWNC"
+     }
+    }
+   ]
+  }
+ }
+}

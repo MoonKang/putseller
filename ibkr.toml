@@ -1,0 +1,15 @@
+# Interactive Brokers connection (TWS or IB Gateway must be running and logged in,
+# with API access enabled). The connection is opened read-only.
+host = "127.0.0.1"
+port = 7497              # TWS paper 7497, TWS live 7496, Gateway paper 4002, live 4001
+client_id = 17
+market_data_type = 1     # 1 live (needs subscriptions), 3 delayed (daily testing only)
+benchmark = "SPY"
+history = "2 Y"          # daily bars; over 1 year is needed for the 52-week measures
+dte_min = 21             # chain window saved in daily snapshots
+dte_max = 60
+strike_low = 0.75        # strikes from this fraction of the price...
+strike_high = 1.02       # ...to this one
+batch = 40               # quotes requested at once (accounts start with 100 market data lines)
+quote_wait_seconds = 4
+watch_strikes = 8        # per ticker and expiry while watching intraday

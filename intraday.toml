@@ -1,0 +1,35 @@
+# Velocity-spike detector. It only raises alerts; it never places orders.
+# Every threshold is an untested starting guess: tune with `putseller replay`
+# once real intraday recordings exist.
+
+interval_seconds = 60
+watch_tickers_min_score = 0      # only watch stocks with at least this day score (0 = all)
+
+[arm]                            # "something violent is happening"
+window_minutes = 15
+move_sigma = 3.0                 # drop over the window, in units of normal 15-minute moves
+min_iv_jump = 0.03               # put IV up this much (0.03 = 3 vol points) over the window
+require_stock_specific = false   # true: the drop must remain after removing beta x SPY
+
+[fire]                           # "the fall is slowing and premium is still rich"
+quiet_minutes = 5                # no new low for this long
+iv_off_peak = 0.01               # and IV has eased this much from its peak
+min_iv_premium = 0.02            # but is still this far above its pre-drop level
+max_spread_pct_of_mid = 10
+timeout_minutes = 90             # give up on an armed setup after this long
+cooldown_minutes = 60
+
+[session]
+skip_first_minutes = 15          # the open is noisy
+skip_last_minutes = 15
+max_gap_minutes = 5              # a longer hole in the data resets the detector
+
+[market]                         # the whole market, measured since yesterday's close
+falling_day_sigma = 2.0          # index down this many normal daily moves = "falling"
+when_falling = "skip"            # "skip", "wait_longer" or "allow"
+quiet_minutes_falling = 20       # used by "wait_longer"
+
+[contract]                       # which put to track, chosen when the detector arms
+dte_min = 30
+dte_max = 45
+target_delta = 0.25

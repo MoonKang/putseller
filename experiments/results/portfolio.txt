@@ -1,0 +1,133 @@
+Each cell: return per year / worst fall, average of 10 seeds.
+
+== rising (1 year(s); wheel sleeve in use 48%)
+   index only                             20.3% /  -10.3%    worst seed   11.3%
+   T-bills only                            4.1% /    0.0%    worst seed    4.1%
+   wheel, idle cash 0%                     3.1% /   -1.4%    worst seed    0.8%
+   wheel + T-bills                         6.9% /   -1.1%    worst seed    4.6%
+   index put selling                      12.9% /   -3.1%    worst seed    6.8%
+   50 index + 40 wheel + 10 bills         15.1% /   -5.9%    worst seed    8.9%
+   50 trend index + 40 wheel + 10         14.6% /   -5.5%    worst seed    6.7%
+   40 index + 40 put sell + 20 bills      14.1% /   -4.9%    worst seed    8.6%
+   60 index + 40 T-bills                  13.8% /   -6.2%    worst seed    8.4%
+
+== sideways (1 year(s); wheel sleeve in use 36%)
+   index only                             -0.1% /  -17.0%    worst seed  -20.5%
+   T-bills only                            4.1% /    0.0%    worst seed    4.1%
+   wheel, idle cash 0%                     0.7% /   -1.6%    worst seed   -1.4%
+   wheel + T-bills                         4.5% /   -1.0%    worst seed    2.4%
+   index put selling                       3.5% /   -7.0%    worst seed  -12.5%
+   50 index + 40 wheel + 10 bills          2.4% /   -9.3%    worst seed   -9.7%
+   50 trend index + 40 wheel + 10          3.6% /   -5.5%    worst seed   -4.2%
+   40 index + 40 put sell + 20 bills       2.2% /   -9.1%    worst seed  -11.8%
+   60 index + 40 T-bills                   1.6% /   -9.8%    worst seed  -10.7%
+
+== crash_rebound (1 year(s); wheel sleeve in use 40%)
+   index only                              6.4% /  -24.4%    worst seed  -19.4%
+   T-bills only                            4.1% /    0.0%    worst seed    4.1%
+   wheel, idle cash 0%                     1.4% /   -2.9%    worst seed   -1.8%
+   wheel + T-bills                         5.1% /   -2.5%    worst seed    1.9%
+   index put selling                      -1.8% /  -16.3%    worst seed  -15.8%
+   50 index + 40 wheel + 10 bills          6.2% /  -14.9%    worst seed   -7.5%
+   50 trend index + 40 wheel + 10          2.2% /   -9.2%    worst seed   -8.7%
+   40 index + 40 put sell + 20 bills       2.6% /  -16.1%    worst seed  -13.3%
+   60 index + 40 T-bills                   5.4% /  -14.6%    worst seed  -10.0%
+
+== crash_stays (1 year(s); wheel sleeve in use 35%)
+   index only                             -8.5% /  -26.0%    worst seed  -28.2%
+   T-bills only                            4.1% /    0.0%    worst seed    4.1%
+   wheel, idle cash 0%                    -0.9% /   -3.4%    worst seed   -4.7%
+   wheel + T-bills                         2.7% /   -2.5%    worst seed   -1.2%
+   index put selling                      -3.4% /  -15.4%    worst seed  -13.1%
+   50 index + 40 wheel + 10 bills         -3.6% /  -16.0%    worst seed  -17.4%
+   50 trend index + 40 wheel + 10         -3.3% /  -10.6%    worst seed  -16.0%
+   40 index + 40 put sell + 20 bills      -3.9% /  -16.3%    worst seed  -15.7%
+   60 index + 40 T-bills                  -3.5% /  -15.5%    worst seed  -15.3%
+
+== slow_bear (1 year(s); wheel sleeve in use 20%)
+   index only                            -26.4% /  -28.5%    worst seed  -32.2%
+   T-bills only                            4.1% /    0.0%    worst seed    4.1%
+   wheel, idle cash 0%                    -1.7% /   -2.1%    worst seed   -3.4%
+   wheel + T-bills                         2.1% /   -0.4%    worst seed    0.2%
+   index put selling                      -3.4% /   -6.1%    worst seed  -10.2%
+   50 index + 40 wheel + 10 bills        -13.2% /  -14.5%    worst seed  -16.3%
+   50 trend index + 40 wheel + 10          1.0% /   -1.1%    worst seed   -3.5%
+   40 index + 40 put sell + 20 bills     -11.1% /  -12.5%    worst seed  -16.2%
+   60 index + 40 T-bills                 -14.2% /  -15.6%    worst seed  -17.7%
+
+== one_collapses (1 year(s); wheel sleeve in use 49%)
+   index only                              7.5% /  -15.6%    worst seed  -15.5%
+   T-bills only                            4.1% /    0.0%    worst seed    4.1%
+   wheel, idle cash 0%                    -0.2% /   -2.8%    worst seed   -6.0%
+   wheel + T-bills                         3.5% /   -1.9%    worst seed   -2.5%
+   index put selling                       5.8% /   -7.3%    worst seed   -5.8%
+   50 index + 40 wheel + 10 bills          5.2% /   -9.7%    worst seed   -9.4%
+   50 trend index + 40 wheel + 10          4.5% /   -7.4%    worst seed   -7.8%
+   40 index + 40 put sell + 20 bills       6.1% /   -8.7%    worst seed   -6.7%
+   60 index + 40 T-bills                   6.1% /   -9.2%    worst seed   -7.7%
+
+== one_dips_back (1 year(s); wheel sleeve in use 39%)
+   index only                             16.7% /  -11.0%    worst seed  -13.2%
+   T-bills only                            4.1% /    0.0%    worst seed    4.1%
+   wheel, idle cash 0%                     2.5% /   -1.1%    worst seed    0.0%
+   wheel + T-bills                         6.4% /   -0.8%    worst seed    3.8%
+   index put selling                      10.7% /   -3.8%    worst seed    4.9%
+   50 index + 40 wheel + 10 bills         12.7% /   -5.9%    worst seed   -4.8%
+   50 trend index + 40 wheel + 10         12.4% /   -4.7%    worst seed   -1.5%
+   40 index + 40 put sell + 20 bills      11.8% /   -5.2%    worst seed   -0.8%
+   60 index + 40 T-bills                  11.6% /   -6.4%    worst seed   -6.3%
+
+== fair (4 year(s); wheel sleeve in use 38%)
+   index only                              3.0% /  -24.0%    worst seed   -4.0%
+   T-bills only                            4.1% /    0.0%    worst seed    4.1%
+   wheel, idle cash 0%                     0.3% /   -4.5%    worst seed   -0.5%
+   wheel + T-bills                         3.9% /   -2.4%    worst seed    3.1%
+   index put selling                       4.8% /   -9.5%    worst seed    0.9%
+   50 index + 40 wheel + 10 bills          3.4% /  -14.8%    worst seed   -0.8%
+   50 trend index + 40 wheel + 10          3.2% /   -9.4%    worst seed    0.3%
+   40 index + 40 put sell + 20 bills       4.0% /  -12.3%    worst seed   -0.2%
+   60 index + 40 T-bills                   3.5% /  -13.7%    worst seed   -0.5%
+
+== premium (4 year(s); wheel sleeve in use 44%)
+   index only                              0.2% /  -32.7%    worst seed  -12.7%
+   T-bills only                            4.1% /    0.0%    worst seed    4.1%
+   wheel, idle cash 0%                     0.9% /   -5.0%    worst seed   -1.1%
+   wheel + T-bills                         4.4% /   -2.9%    worst seed    2.6%
+   index put selling                       4.3% /  -15.5%    worst seed   -8.9%
+   50 index + 40 wheel + 10 bills          2.6% /  -17.8%    worst seed   -5.1%
+   50 trend index + 40 wheel + 10          4.1% /  -12.0%    worst seed   -2.0%
+   40 index + 40 put sell + 20 bills       2.7% /  -17.3%    worst seed   -7.2%
+   60 index + 40 T-bills                   1.9% /  -17.9%    worst seed   -4.9%
+
+== reversion (4 year(s); wheel sleeve in use 46%)
+   index only                              1.5% /  -32.8%    worst seed   -9.9%
+   T-bills only                            4.1% /    0.0%    worst seed    4.1%
+   wheel, idle cash 0%                     1.9% /   -5.1%    worst seed   -1.0%
+   wheel + T-bills                         5.4% /   -3.5%    worst seed    2.7%
+   index put selling                       5.5% /  -14.9%    worst seed   -2.6%
+   50 index + 40 wheel + 10 bills          4.4% /  -18.9%    worst seed   -3.8%
+   50 trend index + 40 wheel + 10          5.0% /  -10.9%    worst seed   -1.0%
+   40 index + 40 put sell + 20 bills       3.9% /  -17.6%    worst seed   -3.4%
+   60 index + 40 T-bills                   3.0% /  -19.0%    worst seed   -3.6%
+
+== knives (4 year(s); wheel sleeve in use 21%)
+   index only                             -4.5% /  -40.9%    worst seed  -19.4%
+   T-bills only                            4.1% /    0.0%    worst seed    4.1%
+   wheel, idle cash 0%                    -1.9% /   -7.9%    worst seed   -3.8%
+   wheel + T-bills                         2.0% /   -2.3%    worst seed   -0.0%
+   index put selling                       2.4% /  -17.3%    worst seed   -4.2%
+   50 index + 40 wheel + 10 bills         -2.0% /  -24.2%    worst seed   -8.5%
+   50 trend index + 40 wheel + 10         -0.4% /  -15.2%    worst seed   -5.8%
+   40 index + 40 put sell + 20 bills       0.4% /  -21.0%    worst seed   -7.2%
+   60 index + 40 T-bills                  -0.4% /  -22.5%    worst seed   -7.8%
+
+== across the four random markets (equal weight)
+   index only                              0.1% /  -32.6%
+   T-bills only                            4.1% /    0.0%
+   wheel, idle cash 0%                     0.3% /   -5.6%
+   wheel + T-bills                         4.0% /   -2.8%
+   index put selling                       4.2% /  -14.3%
+   50 index + 40 wheel + 10 bills          2.1% /  -19.0%
+   50 trend index + 40 wheel + 10          3.0% /  -11.9%
+   40 index + 40 put sell + 20 bills       2.8% /  -17.0%
+   60 index + 40 T-bills                   2.0% /  -18.3%

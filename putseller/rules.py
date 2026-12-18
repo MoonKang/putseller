@@ -13,7 +13,7 @@ import math
 from dataclasses import dataclass
 from datetime import date
 
-from . import bs
+from . import bs, daily
 from .config import Rules
 from .models import PutQuote, Snapshot, TickerSnap
 
@@ -23,6 +23,8 @@ FILTER_RULES = (
     "total_collateral", "earnings", "spread", "open_interest",
     "annualized_return", "iv_rank", "trend", "stress",
     "iv_vs_realized", "vix_level", "vix_rank",
+    "range_position", "stabilized", "down_move", "relative_strength", "day_score",
+    "assigned_shares", "market_regime",
 )
 
 
@@ -162,6 +164,50 @@ def _timing(snap: Snapshot, t: TickerSnap, atm: float | None, rules: Rules) -> l
     return checks
 
 
+def market_state(snap: Snapshot, cfg: dict) -> tuple[str | None, str]:
+    """("falling" | "normal" | None if unknown, explanation) from the benchmark."""
+    past = [c for d, c in snap.benchmark_daily if d < snap.date]
+    price = snap.benchmark_price
+    sigma = daily.daily_sigma(past)
+    if not price or len(past) < 21 or not sigma:
+        return None, "no benchmark history"
+    five = 100 * (price / past[-5] - 1)
+    today = math.log(price / past[-1]) / sigma
+    falling = (five <= -cfg.get("fall_5d_pct", math.inf)
+               or today <= -cfg.get("fall_day_sigma", math.inf))
+    return ("falling" if falling else "normal",
+            f"index {five:+.1f}% over 5 sessions, today {today:+.1f} sigma")
+
+
+def _day(snap: Snapshot, t: TickerSnap, rules: Rules,
+         m: daily.DayMetrics | None = None) -> list[Check]:
+    """Day-timing filters from [day]; a missing key disables that rule."""
+    cfg = rules.raw.get("day", {})
+    m = m or daily.for_ticker(snap, t, cfg.get("weights"))
+    specs = (
+        # rule, config key, value, passes(value, limit), description
+        ("range_position", "max_52w_position", m.position_52w, lambda v, x: v <= x,
+         lambda v, x: f"{v:.0%} of the way up the 52-week range, max {x:.0%}"),
+        ("stabilized", "min_sessions_since_low", m.sessions_since_low, lambda v, x: v >= x,
+         lambda v, x: f"{v} sessions since the 3-month closing low, min {x}"),
+        ("down_move", "min_down_move_sigma", m.day_move_sigma, lambda v, x: -v >= x,
+         lambda v, x: f"today {v:+.1f} daily sigma, needs a drop of at least {x}"),
+        ("relative_strength", "min_excess_21d_pct", m.excess_21d, lambda v, x: 100 * v >= x,
+         lambda v, x: f"21-day return vs beta x market {v:+.1%}, min {x}%"),
+        ("day_score", "min_score", m.score, lambda v, x: v >= x,
+         lambda v, x: f"day score {v:.0f}, min {x}"),
+    )
+    checks = []
+    for rule, key, value, ok, text in specs:
+        if key not in cfg:
+            checks.append(_check(rule, True, "rule disabled"))
+        elif value is None:
+            checks.append(_check(rule, None, m.note or "not computable"))
+        else:
+            checks.append(_check(rule, ok(value, cfg[key]), text(value, cfg[key])))
+    return checks
+
+
 def _check(rule: str, ok: bool | None, detail: str) -> Check:
     return Check(rule, "na" if ok is None else "pass" if ok else "fail", detail)
 
@@ -173,6 +219,8 @@ def evaluate(
     rules: Rules,
     iv_rank: float | None = None,
     atm: float | None = None,
+    assigned_lots: int = 0,
+    day: daily.DayMetrics | None = None,     # pass it in to avoid recomputing per contract
 ) -> Evaluation:
     entry, sizing, liq, risk = rules["entry"], rules["sizing"], rules["liquidity"], rules["risk"]
     dte = (put.expiry - snap.date).days
@@ -300,6 +348,28 @@ def evaluate(
     if atm is None:
         atm = atm_iv(t, snap.date, rules.risk_free_rate)
     checks.extend(_timing(snap, t, atm, rules))
+    checks.extend(_day(snap, t, rules, day))
+
+    limit = sizing.get("max_assigned_lots_per_ticker")
+    if limit is None:
+        checks.append(_check("assigned_shares", True, "rule disabled"))
+    else:
+        checks.append(_check(
+            "assigned_shares", assigned_lots < limit,
+            f"already holding {assigned_lots} assigned paper lot(s), max {limit}",
+        ))
+
+    regime = rules.raw.get("regime", {})
+    if regime.get("when_falling") != "pause":
+        checks.append(_check("market_regime", True, "rule disabled"))
+    else:
+        state, why = market_state(snap, regime)
+        checks.append(_check("market_regime", None if state is None else state != "falling", why))
+
+    # Data that must be known before a sale: 'unknown' blocks instead of passing.
+    required = set(entry.get("block_if_unknown", ()))
+    checks = [Check(c.rule, "fail", f"required but unknown: {c.detail}")
+              if c.status == "na" and c.rule in required else c for c in checks]
 
     return Evaluation(
         ticker=t.ticker, put=put, underlying=t.price, dte=dte, delta=delta, iv=iv,

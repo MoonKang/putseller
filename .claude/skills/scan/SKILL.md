@@ -32,7 +32,7 @@ turns each new `pass` into a trade proposal the user places in the Robinhood app
    marking until it settles):
 
    ```bash
-   for db in data/paper*.db; do sqlite3 "$db" "SELECT DISTINCT ticker FROM positions WHERE settled_date IS NULL"; done | sort -u
+   for db in data/paper*.db; do sqlite3 "$db" "SELECT ticker FROM positions WHERE settled_date IS NULL UNION SELECT ticker FROM assignments WHERE position_id NOT IN (SELECT position_id FROM lot_exits)"; done | sort -u
    ```
 
    putseller only opens trades on tickers in the universe.
@@ -48,9 +48,14 @@ turns each new `pass` into a trade proposal the user places in the Robinhood app
 4. **Per ticker to fetch:**
    - `get_equity_quotes` (up to 20 symbols per call) gives `price` (last trade).
    - `get_equity_fundamentals` gives `sector` if it is there.
-   - `sma200`: the mean of the last 200 daily closes from
-     `get_equity_historicals`, or the 200-day SMA from
-     `get_equity_technical_indicators`. Omit it if neither works.
+   - `daily`: about **two years** of daily closes from
+     `get_equity_historicals` (interval `day`) as `[["YYYY-MM-DD", close], ...]`,
+     oldest first, split-adjusted, skipping `interpolated` bars. At least 240
+     sessions before today are needed for the 52-week measures. Write it with a
+     script from the saved tool output, never by retyping. Omit it if it
+     cannot be fetched.
+   - `sma200`: may be omitted when `daily` has 200 sessions; otherwise the
+     200-day SMA from `get_equity_technical_indicators`.
    - `closes`: the last 21 official daily closes, oldest first, from
      `get_equity_historicals` (interval `day`, about 35 calendar days). Skip
      bars with `interpolated: true`. If today's session has closed but its bar
@@ -58,7 +63,7 @@ turns each new `pass` into a trade proposal the user places in the Robinhood app
      Omit `closes` if fewer than 21 are available.
    - `get_earnings_results` (one symbol per call) gives `next_earnings`
      (YYYY-MM-DD): the report date of the entry whose `eps.actual` is null.
-     Omit it if unknown.
+     Omit it if unknown (`rules.toml` then blocks sales on that ticker).
    - Leave `iv_rank` as `null`. putseller computes it from stored IV history.
    - Options: `get_option_chains` and `get_option_instruments` for **puts**
      whose expiry is **21 to 60 days out**, with strikes between about 70%
@@ -70,6 +75,20 @@ turns each new `pass` into a trade proposal the user places in the Robinhood app
      contracts, 30-35 requests). Widen it if a strategy's DTE window ever
      goes outside 21-60 days. Save contract IDs and quotes to files as you
      go, keyed by instrument ID, so nothing depends on memory.
+
+   **Calls, only for held paper lots.** List them with their cost basis and any
+   open call:
+
+   ```bash
+   for db in data/paper*.db; do sqlite3 "$db" "SELECT a.ticker, a.cost_basis, c.expiry, c.strike FROM assignments a LEFT JOIN calls c ON c.lot_id = a.position_id AND c.exit_date IS NULL WHERE a.position_id NOT IN (SELECT position_id FROM lot_exits)"; done
+   ```
+
+   For each such ticker add `calls` (same fields as `puts`): expiries 21 to 45
+   days out, strikes from about the lower of price and cost basis up to 15%
+   above the higher of them, plus every open call listed.
+
+   **Benchmark** (once per scan): SPY `price` and the same `daily` list, as
+   `market.benchmark`: `{"ticker": "SPY", "price": ..., "daily": [...]}`.
 
    **Market** (once per scan): `get_index_quotes` with symbol `VIX` gives
    `market.vix` (its `value`). `get_indexes` (`VIX`) gives its instrument id;
@@ -102,6 +121,11 @@ turns each new `pass` into a trade proposal the user places in the Robinhood app
    credit, collateral (strike × 100), delta, annualized %, and anything the
    review flagged. Say clearly that nothing was placed and that they place
    each order themselves in the Robinhood app.
+
+   `SELL CALL` lines are covered calls on **paper** lots. Propose one as a real
+   order only if `get_equity_positions` shows at least 100 real shares of that
+   ticker and its real average cost is at or below the call strike; otherwise
+   report it as paper-only.
 
    `near_miss` lines are paper-only. Mention them briefly, but do not propose
    them.

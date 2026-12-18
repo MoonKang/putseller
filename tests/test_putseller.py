@@ -8,7 +8,7 @@ from putseller import rules as rules_mod
 from putseller.rules import evaluate
 
 ROOT = Path(__file__).resolve().parent.parent
-RULES = load_rules(ROOT / "rules.toml")
+RULES = load_rules(ROOT / "tests" / "fixtures" / "classic.toml")
 
 
 def snap(day="2026-11-17", price=62.10, puts=None, earnings="2027-02-10",
@@ -255,10 +255,6 @@ class PaperLog(unittest.TestCase):
         self.assertIn("blocked by earnings", report.format_report(self.conn))
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class Screen(unittest.TestCase):
     CFG = {"max_stocks": 3, "max_per_sector": 1, "keep_current": True, "rank_by": "iv",
            "criteria": {"min_market_cap": 50e9, "min_roe": 0.10, "min_fcf_per_share": 0,
@@ -305,3 +301,7 @@ class Screen(unittest.TestCase):
             f.write_text("a = 1\n")
             with self.assertRaises(ValueError):
                 screen.apply_universe([f], ["A"])
+
+
+if __name__ == "__main__":
+    unittest.main()

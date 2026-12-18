@@ -15,7 +15,7 @@ REQUIRED = {
     ],
     "liquidity": ["max_spread_pct_of_mid", "min_open_interest"],
     "risk": ["stress_drop_pct", "max_stress_loss_pct"],
-    "exit": ["take_profit_pct", "time_exit_dte", "defend_delta", "max_loss_multiple"],
+    "exit": [],          # every exit rule is optional: no key, no early exit
 }
 
 
@@ -46,6 +46,8 @@ def load_rules(path: str | Path) -> Rules:
     if "universe" not in raw:
         raise ValueError("rules: missing 'universe'")
     for section, keys in REQUIRED.items():
+        if section not in raw:
+            raise ValueError(f"rules: missing [{section}]")
         for key in keys:
             if key not in raw.get(section, {}):
                 raise ValueError(f"rules: missing [{section}] {key}")

@@ -1,0 +1,10 @@
+# Next earnings report per ticker, used by the IBKR feed (the TWS API feed here
+# does not supply it). A missing or past date counts as unknown, and rules.toml
+# blocks sales when it is unknown. Example:
+#   KO = 2027-02-09
+
+# Copied from data/snapshots/2026-11-17T2330.json
+AAPL = 2027-01-28
+MSFT = 2027-01-27
+KO = 2027-02-09
+JPM = 2027-01-14

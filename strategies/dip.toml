@@ -1,0 +1,66 @@
+# Strategy: only sell on stocks low in their 52-week range that have stopped making new lows
+# Strategy rules. Every scan records a hash of this file, so each paper trade
+# can be traced back to the exact rules that produced it.
+# All thresholds are illustrative placeholders - tune them deliberately.
+
+universe = ["AAPL", "JPM", "KO", "AMAT", "GOOGL", "COP", "NFLX", "GE"]
+risk_free_rate = 0.04
+
+[sizing]
+max_pct_per_ticker = 10      # stock + put collateral in one ticker, % of portfolio
+max_pct_per_sector = 25
+max_pct_collateral = 50      # all open put collateral, % of portfolio
+max_assigned_lots_per_ticker = 1   # no new puts while holding this many assigned lots
+
+[entry]
+delta_min = 0.15             # selection rule (absolute put delta)
+delta_max = 0.30
+dte_min = 30                 # selection rule (days to expiry)
+dte_max = 45
+min_annualized_return_pct = 12
+min_iv_rank = 30
+exclude_earnings_in_window = true
+require_above_200dma = false # buying below the average is fine if the business passes
+block_if_unknown = ["earnings"]   # never sell without knowing the earnings date
+
+[liquidity]
+max_spread_pct_of_mid = 10
+min_open_interest = 500
+
+[risk]
+stress_drop_pct = 20         # every underlying falls this much...
+max_stress_loss_pct = 15     # ...and the put book may lose at most this % of portfolio
+
+[exit]                       # assignment is accepted: no defend, stop-loss or time exit
+take_profit_pct = 50         # buy back once this % of the credit is captured
+
+[calls]                      # covered calls on assigned shares (the other half of the wheel)
+enabled = true
+min_over_basis_pct = 0       # strike at or above cost basis (put strike minus put premium)
+allow_in_the_money = false   # never below the current price either
+dte_min = 21
+dte_max = 45
+min_bid = 0.10
+min_annualized_return_pct = 4    # below this, keep the shares and wait
+max_spread_pct_of_mid = 25
+# take_profit_pct = 80       # buy a call back early; off: let it expire or be called away
+# lower_basis_by_call_premium = true   # would let strikes drift down as premiums accumulate
+
+[day]                        # day-timing filters; scores are always logged, these block
+min_excess_21d_pct = -12     # skip a stock lagging beta x SPY badly: check the news first
+max_52w_position = 0.50
+min_sessions_since_low = 3
+# min_down_move_sigma = 1.0
+# min_score = 55
+
+[timing]                     # market-timing filters; delete a key to disable that rule
+min_iv_rv_ratio = 1.0        # ATM IV / 20-day realized vol: premium must at least cover recent moves
+max_vix = 35                 # skip new sales in a panic regime
+min_vix_rank = 20            # VIX position in its 1-year range, 0-100: skip when premiums are cheapest
+
+[iv_rank]
+min_history_days = 30        # days of stored IV needed before IV rank is computed
+
+[paper_account]           # pretend account for this paper strategy (not the real one)
+portfolio_value = 500000
+cash = 500000

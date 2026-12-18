@@ -36,12 +36,21 @@ class TickerSnap:
     next_earnings: date | None = None
     puts: tuple[PutQuote, ...] = ()
     closes: tuple[float, ...] = ()   # recent daily closes, oldest first, for realized vol
+    daily: tuple[tuple[date, float], ...] = ()   # about a year of (date, close), oldest first
+    calls: tuple[PutQuote, ...] = ()  # same fields as a put; needed only for held shares
+
+    def find_call(self, expiry: date, strike: float) -> PutQuote | None:
+        return _find(self.calls, expiry, strike)
 
     def find_put(self, expiry: date, strike: float) -> PutQuote | None:
-        for p in self.puts:
-            if p.expiry == expiry and abs(p.strike - strike) < 1e-6:
-                return p
-        return None
+        return _find(self.puts, expiry, strike)
+
+
+def _find(quotes, expiry: date, strike: float) -> PutQuote | None:
+    for p in quotes:
+        if p.expiry == expiry and abs(p.strike - strike) < 1e-6:
+            return p
+    return None
 
 
 @dataclass(frozen=True)
@@ -76,6 +85,9 @@ class Snapshot:
     tickers: dict[str, TickerSnap] = field(default_factory=dict)
     vix: float | None = None
     vix_closes: tuple[float, ...] = ()   # about a year of daily VIX closes, for VIX rank
+    benchmark: str | None = None          # market index proxy, normally SPY
+    benchmark_price: float | None = None
+    benchmark_daily: tuple[tuple[date, float], ...] = ()
 
     @property
     def date(self) -> date:
@@ -108,6 +120,28 @@ def _num(obj: dict, key: str, where: str) -> float:
     return float(obj[key])
 
 
+def _daily(rows, where: str) -> tuple[tuple[date, float], ...]:
+    out = tuple((date.fromisoformat(str(d)[:10]), float(c)) for d, c in rows or ())
+    if any(a[0] >= b[0] for a, b in zip(out, out[1:])):
+        raise ValueError(f"snapshot: {where} daily history must be oldest first, one row per date")
+    return out
+
+
+def _quotes(rows, where: str) -> tuple[PutQuote, ...]:
+    return tuple(
+        PutQuote(
+            expiry=date.fromisoformat(p["expiry"]),
+            strike=_num(p, "strike", where),
+            bid=_num(p, "bid", where),
+            ask=_num(p, "ask", where),
+            open_interest=p.get("open_interest"),
+            volume=p.get("volume"),
+            iv=p.get("iv"),
+            delta=p.get("delta"),
+        )
+        for p in rows or ())
+
+
 def parse_snapshot(raw: dict) -> Snapshot:
     if "taken_at" not in raw:
         raise ValueError("snapshot: missing 'taken_at'")
@@ -115,30 +149,28 @@ def parse_snapshot(raw: dict) -> Snapshot:
     tickers: dict[str, TickerSnap] = {}
     for t in raw.get("tickers", []):
         name = str(t["ticker"]).upper()
-        puts = tuple(
-            PutQuote(
-                expiry=date.fromisoformat(p["expiry"]),
-                strike=_num(p, "strike", f"{name} put"),
-                bid=_num(p, "bid", f"{name} put"),
-                ask=_num(p, "ask", f"{name} put"),
-                open_interest=p.get("open_interest"),
-                volume=p.get("volume"),
-                iv=p.get("iv"),
-                delta=p.get("delta"),
-            )
-            for p in t.get("puts", [])
-        )
+        puts = _quotes(t.get("puts"), f"{name} put")
+        calls = _quotes(t.get("calls"), f"{name} call")
+        daily = _daily(t.get("daily"), name)
+        taken = date.fromisoformat(raw["taken_at"][:10])
+        past = [c for d, c in daily if d < taken]
+        sma200 = t.get("sma200")
+        if sma200 is None and len(past) >= 200:
+            sma200 = sum(past[-200:]) / 200
         tickers[name] = TickerSnap(
             ticker=name,
             price=_num(t, "price", name),
             sector=t.get("sector"),
-            sma200=t.get("sma200"),
+            sma200=sma200,
             iv_rank=t.get("iv_rank"),
             next_earnings=_d(t.get("next_earnings")),
             puts=puts,
-            closes=tuple(float(c) for c in t.get("closes") or ()),
+            calls=calls,
+            closes=tuple(float(c) for c in t.get("closes") or past[-21:]),
+            daily=daily,
         )
     market = raw.get("market") or {}
+    bench = market.get("benchmark") or {}
     return Snapshot(
         taken_at=datetime.fromisoformat(raw["taken_at"]),
         portfolio_value=_num(account, "portfolio_value", "account"),
@@ -161,6 +193,9 @@ def parse_snapshot(raw: dict) -> Snapshot:
         tickers=tickers,
         vix=market.get("vix"),
         vix_closes=tuple(float(c) for c in market.get("vix_closes_1y") or ()),
+        benchmark=bench.get("ticker"),
+        benchmark_price=bench.get("price"),
+        benchmark_daily=_daily(bench.get("daily"), "benchmark"),
     )
 
 

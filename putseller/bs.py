@@ -27,6 +27,17 @@ def put_delta(s: float, k: float, t: float, r: float, sigma: float) -> float:
     return _cdf(_d1(s, k, t, r, sigma)) - 1.0
 
 
+def call_price(s: float, k: float, t: float, r: float, sigma: float) -> float:
+    d1 = _d1(s, k, t, r, sigma)
+    d2 = d1 - sigma * sqrt(t)
+    return s * _cdf(d1) - k * exp(-r * t) * _cdf(d2)
+
+
+def call_delta(s: float, k: float, t: float, r: float, sigma: float) -> float:
+    """Between 0 and 1."""
+    return _cdf(_d1(s, k, t, r, sigma))
+
+
 def implied_vol(price: float, s: float, k: float, t: float, r: float) -> float | None:
     """Volatility that reproduces `price`, or None if no sensible answer exists."""
     if price <= 0 or s <= 0 or k <= 0 or t <= 0:

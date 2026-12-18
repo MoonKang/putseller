@@ -1,0 +1,49 @@
+== premium: 16 seeds, two simulated years each; buy-and-hold 6.3%/yr
+variant           trades   win assigned    P&L $ ret %/yr  worst $ avg coll $       P&L vs base (95% CI)    ret vs base (95% CI)
+base                  39   90%      5.1     7256      8.0    -5637      69798                          -                       -
+trend_filter          32   90%      4.0     6660      7.3    -5529      59551              -597 ± 2242              -0.7 ± 2.3  
+dip                   22   91%      2.9      271      5.9    -2984      25231            -6986 ± 10457             -2.0 ± 10.4  
+managed_exits        108   65%      0.0      570      0.6     -843      19377            -6687 ± 10926              -7.4 ± 6.9 *
+hold_to_expiry        21   83%      5.7     5274      5.5    -6094      76864             -1983 ± 2542              -2.5 ± 2.1 *
+low_delta             46   92%      3.9     -564      3.8    -5710      52715             -7821 ± 7984              -4.2 ± 4.8  
+no_vol_filters        44   90%      6.4    11271      7.3    -7168      96351             +4015 ± 9834              -0.7 ± 3.1  
+no_knife_filter       38   90%      5.1     7689      8.2    -5637      70266               +432 ± 467              +0.3 ± 0.3  
+unlimited_lots        80   91%     10.8     9355      8.2    -6362     112595             +2098 ± 9516              +0.2 ± 2.3  
+down_day              24   88%      3.5     2458      8.0    -5271      47243             -4798 ± 4999              +0.0 ± 3.5  
+
+== reversion: 16 seeds, two simulated years each; buy-and-hold -0.3%/yr
+variant           trades   win assigned    P&L $ ret %/yr  worst $ avg coll $       P&L vs base (95% CI)    ret vs base (95% CI)
+base                  32   87%      5.1     1331      3.7    -3387      61122                          -                       -
+trend_filter          24   86%      3.9      -81      3.8    -2830      46590             -1412 ± 3244              +0.0 ± 1.6  
+dip                   21   90%      3.3     2509     10.0    -1995      31810             +1178 ± 3900              +6.3 ± 5.8 *
+managed_exits         88   64%      0.0     -763     -2.8     -691      13656             -2094 ± 7739              -6.6 ± 6.0 *
+hold_to_expiry        20   80%      5.2     1340      3.4    -3339      63582                +9 ± 2697              -0.3 ± 1.0  
+low_delta             39   93%      3.5     2205      5.4    -2346      43419              +875 ± 3424              +1.7 ± 1.8  
+no_vol_filters        39   87%      5.9      881      1.0    -4073      82541              -449 ± 4598              -2.7 ± 2.7  
+no_knife_filter       32   87%      5.1     1357      3.8    -3387      61158                 +26 ± 27              +0.0 ± 0.0  
+unlimited_lots        64   89%     10.3     1161      4.4    -3541     100905              -170 ± 5716              +0.7 ± 1.4  
+down_day              22   87%      3.1      320      5.1    -3108      35112             -1010 ± 4014              +1.4 ± 2.7  
+
+== knives: 16 seeds, two simulated years each; buy-and-hold -17.9%/yr
+variant           trades   win assigned    P&L $ ret %/yr  worst $ avg coll $       P&L vs base (95% CI)    ret vs base (95% CI)
+base                  28   77%      6.2   -12484    -17.5    -7092      41472                          -                       -
+trend_filter          17   72%      3.5    -7087    -16.0    -6322      27214             +5397 ± 2030 *            +1.5 ± 4.2  
+dip                   24   82%      4.1    -5922    -15.8    -4433      17885             +6562 ± 2348 *            +1.6 ± 5.5  
+managed_exits         86   61%      0.0     -553     -6.5     -692       7923            +11931 ± 2590 *           +11.0 ± 4.9 *
+hold_to_expiry        16   64%      6.2   -11027    -14.9    -6711      43166             +1457 ± 1820              +2.6 ± 2.2 *
+low_delta             32   83%      5.3    -9114    -16.4    -6164      33665             +3370 ± 1282 *            +1.1 ± 2.6  
+no_vol_filters        38   81%      6.6   -16895    -16.9    -8510      55807             -4411 ± 2693 *            +0.6 ± 1.4  
+no_knife_filter       26   74%      6.4   -14567    -17.9    -7243      45885             -2083 ± 1583 *            -0.4 ± 0.9  
+unlimited_lots        63   79%     13.6   -19571    -18.0    -7198      64441             -7087 ± 2985 *            -0.5 ± 1.4  
+down_day              19   74%      5.1    -7053    -17.0    -5112      26538             +5431 ± 1947 *            +0.5 ± 2.7  
+
+== fair: 16 seeds, two simulated years each; buy-and-hold 7.4%/yr
+variant           trades   win assigned    P&L $ ret %/yr  worst $ avg coll $       P&L vs base (95% CI)    ret vs base (95% CI)
+base                  36   91%      4.9     6621      4.9    -4536      66580                          -                       -
+managed_exits        168   64%      0.0     -119     -1.0     -659      26133             -6740 ± 7455              -5.8 ± 5.6 *
+hold_to_expiry        18   85%      4.9     7607      5.1    -4135      70976              +987 ± 1972              +0.3 ± 1.6  
+  N0 base: held-to-expiry P&L minus fair-value expectation = +0.036% ± 0.293% of strike per trade
+  N0 managed_exits: held-to-expiry P&L minus fair-value expectation = +0.196% ± 0.216% of strike per trade
+  N0 hold_to_expiry: held-to-expiry P&L minus fair-value expectation = -0.021% ± 0.289% of strike per trade
+
+* = 95% interval excludes zero. With about 27 comparisons, expect one or two by luck.
